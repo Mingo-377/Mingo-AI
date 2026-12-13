@@ -1,3 +1,28 @@
-loadstring(game:HttpGet("https://mingo-scripts-2f415we6ytz.qoder.website/functions/v1/app/raw/cd213ab6-556d-417a-91d3-c7270dc6bcf4"))()
+local keyUrl = "https://mingo-scripts-2f415we6ytz.qoder.website/functions/v1/app/raw/cd213ab6-556d-417a-91d3-c7270dc6bcf4"
+local payloadUrl = "https://cdn.luaprotect.dev/u/e6e4c9/WfO11SnEfVHoDOrV"
 
-loadstring(game:HttpGet("https://cdn.luaprotect.dev/u/e6e4c9/WfO11SnEfVHoDOrV"))()
+local rawKey = game:HttpGet(keyUrl)
+print("[Loader] Key response length:", #rawKey)
+
+local keyFn, keyCompileErr = loadstring(rawKey)
+if not keyFn then
+	warn("[Loader] Key syntax/compile error:", keyCompileErr)
+	return
+end
+
+local keyRunOk, keyResult = pcall(keyFn)
+print("[Loader] Key ran:", keyRunOk, "Returned:", keyResult)
+
+local rawPayload = game:HttpGet(payloadUrl)
+print("[Loader] Payload response length:", #rawPayload)
+
+local payloadFn, payloadCompileErr = loadstring(rawPayload)
+if not payloadFn then
+	warn("[Loader] Payload syntax/compile error:", payloadCompileErr)
+	return
+end
+
+local payloadRunOk, payloadErr = pcall(payloadFn)
+if not payloadRunOk then
+	warn("[Loader] Payload runtime error:", payloadErr)
+end
